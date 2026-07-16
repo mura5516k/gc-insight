@@ -1,0 +1,26 @@
+# 診断ルールの閾値設定。ここを調整することでルールの感度を変更できる。
+metaspaceNearCap:
+  warnPercent: 90       # Metaspace使用率がこの値を超えたらWARN
+  criticalPercent: 95   # この値を超えたらCRITICAL
+
+fullGc:
+  criticalPerHour: 3    # Full GCが1時間あたりこの回数以上でCRITICAL
+
+oldGenLeak:
+  minSlopeMbPerHour: 5    # Old使用量の傾き(MB/h)がこの値以上で疑い（-gc入力）
+  minSlopePctPerHour: 1   # Old使用率の傾き(%/h)がこの値以上で疑い（-gcutil入力）
+  minCorrelation: 0.7     # 線形回帰の相関係数がこの値以上であること
+
+ygcAccelerating:
+  shorteningRatio: 0.3  # YGC平均間隔が前半→後半でこの比率以上短縮したら発火
+
+gcOverhead:
+  warnPercent: 5        # GC時間/経過時間がこの%を超えたらWARN
+  criticalPercent: 10   # この%を超えたらCRITICAL
+
+longYgcPause:
+  infoMs: 100           # YGC平均ポーズがこのms超でINFO
+
+survivorOverflow:
+  utilizationPercent: 90  # Survivor使用率がこの%超のサンプルを「満杯」とみなす
+  sampleRatio: 0.6        # 満杯サンプルの割合がこの比率以上で発火

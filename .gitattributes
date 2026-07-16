@@ -1,0 +1,8 @@
+# Unixシェルスクリプトは常にLF（Windowsでのcheckout時にCRLF化して壊れるのを防ぐ）
+gradlew text eol=lf
+*.sh text eol=lf
+
+# バイナリ
+*.jar binary
+*.jpg binary
+*.png binary

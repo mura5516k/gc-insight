@@ -1,0 +1,19 @@
+# 事前に ./gradlew :api:bootJar を実行してから docker compose up --build
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    environment:
+      # 設定するとAI総合診断（/api/summarize）が有効になる（任意）
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - api
